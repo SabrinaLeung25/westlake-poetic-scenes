@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="description" content="古来诗景今犹在——在古画与今日西湖之间，重读断桥残雪与柳浪闻莺。" />
+    <title>古来诗景今犹在。</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-grain" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="site-header">
+        <div class="heading-group">
+          <p class="eyebrow">西湖诗景 · 古今对望</p>
+          <h1>古来诗景今犹在。</h1>
+        </div>
+        <div class="chapter-mark" aria-hidden="true">
+          <span class="chapter-rule"></span>
+          <span id="sceneNumber">01</span>
+          <span class="chapter-total">/ 04</span>
+        </div>
+      </header>
+
+      <main id="exhibition" class="exhibition" data-scene="0">
+        <section class="visual-column" aria-label="西湖诗景画面">
+          <div id="mediaFrame" class="media-frame ratio-panorama">
+            <div class="scene is-active" data-index="0" aria-hidden="false">
+              <img
+                class="scene-media"
+                src="./assets/duanqiao-painting-crop.png"
+                alt="董邦达《西湖十景图卷》中的断桥残雪，长堤、垂柳与桥上亭阁以淡墨绘成"
+                draggable="false"
+                fetchpriority="high"
+              />
+            </div>
+
+            <div class="scene scene-snow" data-index="1" aria-hidden="true">
+              <img
+                id="snowImage"
+                class="scene-media"
+                src="./assets/xihu-snow.jpg"
+                alt="雪后的西湖，积雪覆盖亭桥与两岸林木，湖面笼着清冷雾气"
+                draggable="false"
+              />
+              <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+              <div class="poem poem-vertical" data-poem="snow">
+                <p class="visually-hidden">在昔桥头密雪铺，举头见额忆西湖。春巡几度曾来往，乃识西湖此不殊。癸未孟冬月御题《断桥残雪》诗</p>
+                <div class="poem-lines" aria-hidden="true">
+                  <span class="poem-line">在昔桥头密雪铺，</span>
+                  <span class="poem-line">举头见额忆西湖。</span>
+                  <span class="poem-line">春巡几度曾来往，</span>
+                  <span class="poem-line">乃识西湖此不殊。</span>
+                  <span class="poem-line poem-attribution">（癸未孟冬月御题</span>
+                  <span class="poem-line poem-attribution">《断桥残雪》诗）</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene" data-index="2" aria-hidden="true">
+              <img
+                class="scene-media"
+                src="./assets/liulang-painting-crop.png"
+                alt="董邦达《西湖十景图卷》中的柳浪闻莺，湖岸院落与杨柳依山水展开"
+                draggable="false"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="scene scene-willow" data-index="3" aria-hidden="true">
+              <img
+                class="scene-media willow-poster"
+                src="./assets/liulang-original.jpg"
+                alt="西湖边新绿柳枝低垂，桃花点缀其间，枝条在湖面前轻轻摇曳"
+                draggable="false"
+                loading="lazy"
+              />
+              <video
+                id="willowVideo"
+                class="scene-media willow-video"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="./assets/liulang-original.jpg"
+                aria-hidden="true"
+              >
+                <source src="./assets/liulang-sway.mp4" type="video/mp4" />
+              </video>
+              <canvas id="willowCanvas" class="scene-media willow-canvas" aria-hidden="true"></canvas>
+              <div class="poem poem-horizontal" data-poem="willow">
+                <p class="visually-hidden">十景西湖名早传，御园柳浪亦称旃。栗留几啭无端听，讶似清波门那边。</p>
+                <div class="poem-lines" aria-hidden="true">
+                  <span class="poem-line">十景西湖名早传，御园柳浪亦称旃。</span>
+                  <span class="poem-line">栗留几啭无端听，讶似清波门那边。</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="sceneTrigger" class="scene-trigger" type="button" aria-label="点击查看雪后的西湖">
+              <span class="click-cue" aria-hidden="true">
+                <span id="clickCueText">点击画面</span>
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h13M14 7l5 5-5 5" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <div class="media-meta">
+            <p id="sceneCaption">《断桥残雪》· 图卷局部</p>
+            <button id="replayPoem" class="replay-button" type="button" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+              </svg>
+              重看题诗
+            </button>
+          </div>
+        </section>
+
+        <section class="text-column" aria-label="诗景介绍">
+          <div class="text-ornament" aria-hidden="true"></div>
+          <div id="textPanels" class="text-panels">
+            <article class="text-panel is-active" data-index="0">
+              <p>董邦达，乾隆时期著名的词臣书画家。他官至礼部尚书，曾绘《西湖十景图卷》，现藏于台北故宫博物院。左图即为图卷中的《断桥残雪》图。点击图片，看看有什么惊喜？</p>
+            </article>
+            <article class="text-panel" data-index="1" aria-hidden="true">
+              <p>漫步于冬日的西湖，你也能欣赏到乾隆喜爱的雪景。</p>
+            </article>
+            <article class="text-panel" data-index="2" aria-hidden="true">
+              <p>董邦达，乾隆时期著名的词臣书画家。他官至礼部尚书，曾绘《西湖十景图卷》，现藏于台北故宫博物院。左图即为图卷中的《柳浪闻莺》图。点击图片，发现惊喜！</p>
+            </article>
+            <article class="text-panel text-panel-empty" data-index="3" aria-hidden="true"></article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <nav class="scene-dots" aria-label="选择诗景">
+          <button class="scene-dot is-active" type="button" data-go="0" aria-label="第一景：断桥残雪古画" aria-current="step"><span></span></button>
+          <button class="scene-dot" type="button" data-go="1" aria-label="第二景：断桥残雪实景"><span></span></button>
+          <button class="scene-dot" type="button" data-go="2" aria-label="第三景：柳浪闻莺古画"><span></span></button>
+          <button class="scene-dot" type="button" data-go="3" aria-label="第四景：柳浪闻莺实景"><span></span></button>
+        </nav>
+        <p id="sceneName" class="scene-name">断桥残雪</p>
+        <div class="nav-buttons">
+          <button id="previousScene" class="nav-button" type="button" aria-label="上一景" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H6M10 7l-5 5 5 5" /></svg>
+          </button>
+          <button id="nextScene" class="nav-button" type="button" aria-label="下一景">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5" /></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <p id="sceneAnnouncement" class="visually-hidden" aria-live="polite"></p>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
